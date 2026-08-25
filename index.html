@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediQueue AI | Smart Hospital Queue</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+
+        <div>
+            <h2>MediQueue <span>AI</span></h2>
+            <small>Smart Hospital System</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#booking">Book Appointment</a>
+        <a href="#queue">Live Queue</a>
+        <a href="#dashboard">Dashboard</a>
+    </nav>
+
+    <button class="nav-btn" onclick="scrollToBooking()">
+        <i class="fa-solid fa-calendar-check"></i>
+        Book Now
+    </button>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            <i class="fa-solid fa-sparkles"></i>
+            AI Powered Healthcare
+        </div>
+
+        <h1>
+            Smarter Queues.<br>
+            <span>Better Healthcare.</span>
+        </h1>
+
+        <p>
+            MediQueue AI helps hospitals reduce waiting time,
+            manage patient queues and provide real-time updates.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn" onclick="scrollToBooking()">
+                <i class="fa-solid fa-calendar-plus"></i>
+                Book Appointment
+            </button>
+
+            <button class="secondary-btn" onclick="scrollToQueue()">
+                <i class="fa-solid fa-chart-simple"></i>
+                Track Queue
+            </button>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <strong>24/7</strong>
+                <span>Availability</span>
+            </div>
+
+            <div>
+                <strong>40%</strong>
+                <span>Less Waiting</span>
+            </div>
+
+            <div>
+                <strong>100%</strong>
+                <span>Digital</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="hospital-screen">
+
+            <div class="screen-top">
+                <span>LIVE QUEUE</span>
+                <span class="live">
+                    <i class="fa-solid fa-circle"></i> LIVE
+                </span>
+            </div>
+
+            <div class="current-token">
+
+                <small>NOW SERVING</small>
+
+                <h2 id="heroCurrentToken">A-001</h2>
+
+                <p>General Medicine</p>
+
+            </div>
+
+            <div class="queue-mini">
+
+                <div>
+                    <span>Waiting</span>
+                    <strong id="heroWaiting">5</strong>
+                </div>
+
+                <div>
+                    <span>Avg. Time</span>
+                    <strong>12 min</strong>
+                </div>
+
+            </div>
+
+            <div class="doctor-mini">
+                <div class="doctor-avatar">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <div>
+                    <strong>Dr. Sharma</strong>
+                    <small>General Physician</small>
+                </div>
+
+                <span class="online-dot"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features-section">
+
+    <div class="section-title">
+
+        <span class="section-label">WHY MEDIQUEUE?</span>
+
+        <h2>Everything Your Hospital Needs</h2>
+
+        <p>
+            A simple digital solution for patients, doctors and hospital staff.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon blue">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+
+            <h3>Digital Tokens</h3>
+
+            <p>
+                Get a digital queue token instantly after booking.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon green">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <h3>Live Tracking</h3>
+
+            <p>
+                Know your queue position and estimated waiting time.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon purple">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+
+            <h3>Smart Alerts</h3>
+
+            <p>
+                Get notified when your turn is approaching.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div class="feature-icon orange">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <h3>Analytics</h3>
+
+            <p>
+                Monitor hospital performance and patient flow.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BOOKING ================= -->
+
+<section class="booking-section" id="booking">
+
+    <div class="section-title">
+
+        <span class="section-label">APPOINTMENT</span>
+
+        <h2>Book Your Appointment</h2>
+
+        <p>
+            Get your queue token in less than a minute.
+        </p>
+
+    </div>
+
+
+    <div class="booking-container">
+
+        <form id="appointmentForm" class="booking-form">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-user"></i>
+                        Patient Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="patientName"
+                        placeholder="Enter patient name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-phone"></i>
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter phone number"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-hospital"></i>
+                        Department
+                    </label>
+
+                    <select id="department" required>
+
+                        <option value="">Select Department</option>
+
+                        <option value="General Medicine">
+                            General Medicine
+                        </option>
+
+                        <option value="Orthopedics">
+                            Orthopedics
+                        </option>
+
+                        <option value="Cardiology">
+                            Cardiology
+                        </option>
+
+                        <option value="Pediatrics">
+                            Pediatrics
+                        </option>
+
+                        <option value="ENT">
+                            ENT
+                        </option>
+
+                        <option value="Dermatology">
+                            Dermatology
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-user-doctor"></i>
+                        Doctor
+                    </label>
+
+                    <select id="doctor" required>
+
+                        <option value="">Select Doctor</option>
+
+                        <option>Dr. Raj Sharma</option>
+                        <option>Dr. Priya Singh</option>
+                        <option>Dr. Amit Verma</option>
+                        <option>Dr. Neha Gupta</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-calendar"></i>
+                        Appointment Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="appointmentDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-clock"></i>
+                        Time Slot
+                    </label>
+
+                    <select id="timeSlot" required>
+
+                        <option value="">Select Time</option>
+
+                        <option>09:00 AM - 10:00 AM</option>
+                        <option>10:00 AM - 11:00 AM</option>
+                        <option>11:00 AM - 12:00 PM</option>
+                        <option>12:00 PM - 01:00 PM</option>
+                        <option>02:00 PM - 03:00 PM</option>
+                        <option>03:00 PM - 04:00 PM</option>
+                        <option>04:00 PM - 05:00 PM</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="priority-box">
+
+                <div>
+
+                    <strong>
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Priority Patient?
+                    </strong>
+
+                    <small>
+                        Priority patients are moved higher in the queue.
+                    </small>
+
+                </div>
+
+                <label class="switch">
+
+                    <input type="checkbox" id="priority">
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+
+                <i class="fa-solid fa-ticket"></i>
+
+                Generate Queue Token
+
+            </button>
+
+        </form>
+
+
+        <!-- TOKEN RESULT -->
+
+        <div class="token-result" id="tokenResult">
+
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <span class="success-text">
+                APPOINTMENT CONFIRMED
+            </span>
+
+            <h3>Your Queue Token</h3>
+
+            <div class="big-token" id="newToken">
+                A-001
+            </div>
+
+            <p>
+                Please keep this token for tracking your appointment.
+            </p>
+
+            <div class="waiting-info">
+
+                <div>
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>
+                        People Ahead
+                        <strong id="peopleAhead">4</strong>
+                    </span>
+
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-hourglass-half"></i>
+
+                    <span>
+                        Estimated Wait
+                        <strong id="estimatedTime">48 min</strong>
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button class="track-btn" onclick="scrollToQueue()">
+                Track My Queue
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LIVE QUEUE ================= -->
+
+<section class="queue-section" id="queue">
+
+    <div class="section-title">
+
+        <span class="section-label">REAL-TIME</span>
+
+        <h2>Live Queue Tracking</h2>
+
+        <p>
+            Queue information updates automatically.
+        </p>
+
+    </div>
+
+
+    <div class="queue-dashboard">
+
+        <div class="queue-main">
+
+            <div class="queue-header">
+
+                <div>
+
+                    <span class="live-badge">
+                        <i class="fa-solid fa-circle"></i>
+                        LIVE
+                    </span>
+
+                    <h3>General Medicine</h3>
+
+                    <p>Dr. Raj Sharma • Room 102</p>
+
+                </div>
+
+                <div class="refresh-icon" onclick="updateQueue()">
+                    <i class="fa-solid fa-rotate"></i>
+                </div>
+
+            </div>
+
+
+            <div class="serving-box">
+
+                <span>NOW SERVING</span>
+
+                <strong id="currentToken">
+                    A-001
+                </strong>
+
+                <p>
+                    Patient is currently with the doctor
+                </p>
+
+            </div>
+
+
+            <div class="queue-stats">
+
+                <div class="queue-stat">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <div>
+                        <span>Patients Waiting</span>
+                        <strong id="waitingCount">5</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="queue-stat">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <div>
+                        <span>Average Wait</span>
+                        <strong id="averageWait">12 min</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="queue-stat">
+
+                    <i class="fa-solid fa-user-check"></i>
+
+                    <div>
+                        <span>Completed Today</span>
+                        <strong id="completedCount">24</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="my-queue">
+
+            <div class="my-queue-header">
+
+                <h3>My Queue Status</h3>
+
+                <span class="status-pill">
+                    Active
+                </span>
+
+            </div>
+
+            <div class="my-token">
+
+                <span>Your Token</span>
+
+                <strong id="myToken">
+                    A-003
+                </strong>
+
+            </div>
+
+
+            <div class="progress-container">
+
+                <div class="progress-label">
+
+                    <span>Queue Progress</span>
+
+                    <strong id="progressPercent">
+                        40%
+                    </strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress"
+                        id="progressBar"
+                        style="width:40%">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="position">
+
+                <div>
+                    <span>Your Position</span>
+                    <strong id="myPosition">3rd</strong>
+                </div>
+
+                <div>
+                    <span>Estimated Time</span>
+                    <strong id="myWait">24 min</strong>
+                </div>
+
+            </div>
+
+
+            <div class="notification">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <p>
+                    <strong>Smart Alert</strong><br>
+                    You will be notified when only 2 patients remain before your turn.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUEUE LIST -->
+
+    <div class="queue-list">
+
+        <div class="queue-list-header">
+
+            <h3>Today's Queue</h3>
+
+            <span id="queueDate"></span>
+
+        </div>
+
+        <div id="queueItems"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="dashboard-section" id="dashboard">
+
+    <div class="section-title">
+
+        <span class="section-label">HOSPITAL MANAGEMENT</span>
+
+        <h2>Hospital Dashboard</h2>
+
+        <p>
+            Monitor today's hospital activity.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-cards">
+
+        <div class="dash-card">
+
+            <div class="dash-icon blue">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+
+                <span>Total Patients</span>
+
+                <strong id="totalPatients">
+                    128
+                </strong>
+
+                <small class="positive">
+                    <i class="fa-solid fa-arrow-up"></i>
+                    12% today
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="dash-card">
+
+            <div class="dash-icon green">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+
+            <div>
+
+                <span>Doctors Active</span>
+
+                <strong>
+                    18
+                </strong>
+
+                <small>
+                    Out of 20
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="dash-card">
+
+            <div class="dash-icon purple">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+
+                <span>Avg Waiting Time</span>
+
+                <strong id="dashboardWait">
+                    12m
+                </strong>
+
+                <small class="positive">
+                    18% improved
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="dash-card">
+
+            <div class="dash-icon orange">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+
+                <span>Completed</span>
+
+                <strong id="dashboardCompleted">
+                    96
+                </strong>
+
+                <small>
+                    Today
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ANALYTICS -->
+
+    <div class="analytics">
+
+        <div class="chart-card">
+
+            <div class="chart-header">
+
+                <div>
+
+                    <h3>Patient Flow</h3>
+
+                    <p>Patients served during the day</p>
+
+                </div>
+
+                <select>
+                    <option>Today</option>
+                    <option>This Week</option>
+                </select>
+
+            </div>
+
+            <div class="fake-chart">
+
+                <div class="bars">
+
+                    <div class="bar" style="height:35%">
+                        <span>9AM</span>
+                    </div>
+
+                    <div class="bar" style="height:55%">
+                        <span>10AM</span>
+                    </div>
+
+                    <div class="bar" style="height:70%">
+                        <span>11AM</span>
+                    </div>
+
+                    <div class="bar" style="height:45%">
+                        <span>12PM</span>
+                    </div>
+
+                    <div class="bar" style="height:85%">
+                        <span>1PM</span>
+                    </div>
+
+                    <div class="bar" style="height:65%">
+                        <span>2PM</span>
+                    </div>
+
+                    <div class="bar" style="height:90%">
+                        <span>3PM</span>
+                    </div>
+
+                    <div class="bar" style="height:75%">
+                        <span>4PM</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="department-card">
+
+            <h3>Department Statistics</h3>
+
+            <p>Today's patient distribution</p>
+
+
+            <div class="department">
+
+                <div class="department-info">
+
+                    <span>General Medicine</span>
+                    <strong>42</strong>
+
+                </div>
+
+                <div class="dept-progress">
+                    <div style="width:85%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="department">
+
+                <div class="department-info">
+
+                    <span>Cardiology</span>
+                    <strong>28</strong>
+
+                </div>
+
+                <div class="dept-progress">
+                    <div style="width:65%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="department">
+
+                <div class="department-info">
+
+                    <span>Orthopedics</span>
+                    <strong>24</strong>
+
+                </div>
+
+                <div class="dept-progress">
+                    <div style="width:55%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="department">
+
+                <div class="department-info">
+
+                    <span>Pediatrics</span>
+                    <strong>18</strong>
+
+                </div>
+
+                <div class="dept-progress">
+                    <div style="width:42%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="department">
+
+                <div class="department-info">
+
+                    <span>Other</span>
+                    <strong>16</strong>
+
+                </div>
+
+                <div class="dept-progress">
+                    <div style="width:35%"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= AI SECTION ================= -->
+
+<section class="ai-section">
+
+    <div class="ai-content">
+
+        <div class="ai-icon">
+            <i class="fa-solid fa-brain"></i>
+        </div>
+
+        <div>
+
+            <span>MEDIQUEUE AI</span>
+
+            <h2>Intelligent Queue Optimization</h2>
+
+            <p>
+                Our smart queue engine analyzes patient priority,
+                waiting time and department load to recommend
+                an optimized patient flow.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="ai-result">
+
+        <div>
+            <span>AI Recommendation</span>
+
+            <strong>
+                Move Token A-007 ahead
+            </strong>
+
+            <small>
+                Priority patient detected
+            </small>
+        </div>
+
+        <button onclick="showAIMessage()">
+            Apply Recommendation
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <h2>MediQueue <span>AI</span></h2>
+                </div>
+
+            </div>
+
+            <p>
+                Making healthcare smarter, faster and more accessible.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>Quick Links</h4>
+
+            <a href="#home">Home</a>
+            <a href="#booking">Appointment</a>
+            <a href="#queue">Live Queue</a>
+            <a href="#dashboard">Dashboard</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>System</h4>
+
+            <a href="#">Patient Portal</a>
+            <a href="#">Doctor Portal</a>
+            <a href="#">Admin Portal</a>
+            <a href="#">Help Center</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 MediQueue AI • IEC Smart Hackathon 2026
+
+    </div>
+
+</footer>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <span id="toastMessage">
+        Success
+    </span>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
